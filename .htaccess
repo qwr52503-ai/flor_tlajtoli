@@ -1,0 +1,25 @@
+# Deshabilitar listado de directorios
+Options -Indexes
+
+# Proteger archivos sensibles en la raíz (.env, .git, .htaccess)
+<FilesMatch "^\.(env|git|htaccess)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Bloquear acceso directo a directorios y archivos internos de CodeIgniter 4
+    RewriteRule ^(app|tests|vendor|writable|\.git)(/|$) - [F,L,NC]
+    RewriteRule ^(composer\.(json|lock)|spark|builds|preload\.php|phpunit\.dist\.xml|DOCUMENTACION_TECNICA\.md|README\.md|LICENSE)$ - [F,L,NC]
+
+    # Redirigir internamente la raíz y cualquier ruta/asset hacia public/
+    RewriteRule ^$ public/index.php [L]
+    RewriteRule ^(?!public(?:/|$))(.*)$ public/$1 [L]
+</IfModule>
