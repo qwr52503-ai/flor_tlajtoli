@@ -84,7 +84,8 @@ php_errors.log
 #-------------------------
 # Composer
 #-------------------------
-vendor/
+# vendor/ se incluye en el repositorio para despliegue directo por Git en Hostinger
+# vendor/
 
 #-------------------------
 # IDE / Development Files
